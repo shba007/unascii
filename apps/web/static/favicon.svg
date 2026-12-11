@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <style>
+    .bg { fill: #fcfcfb; stroke: #e5e5e3; }
+    .ink { fill: #171717; stroke: #171717; }
+    .mid { fill: #171717; opacity: 0.72; }
+    .soft { fill: #171717; opacity: 0.3; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0c0c0c; stroke: #262626; }
+      .ink { fill: #f5f5f4; stroke: #f5f5f4; }
+      .mid { fill: #f5f5f4; opacity: 0.72; }
+      .soft { fill: #f5f5f4; opacity: 0.32; }
+    }
+  </style>
+  <rect class="bg" x="4" y="4" width="120" height="120" rx="28" stroke-width="3" />
+  <!-- 3x3 ASCII density matrix (corners = ·, edges = ○/+, center = █) -->
+  <circle class="soft" cx="34" cy="34" r="5.5" />
+  <circle class="soft" cx="94" cy="34" r="5.5" />
+  <circle class="soft" cx="34" cy="94" r="5.5" />
+  <circle class="soft" cx="94" cy="94" r="5.5" />
+
+  <!-- Top & bottom plus glyphs -->
+  <path class="ink" d="M64 26v16M56 34h16" stroke-width="6.5" stroke-linecap="round" />
+  <path class="ink" d="M64 86v16M56 94h16" stroke-width="6.5" stroke-linecap="round" />
+
+  <!-- Left & right ring glyphs -->
+  <circle class="mid" cx="34" cy="64" r="8" />
+  <circle class="mid" cx="94" cy="64" r="8" />
+
+  <!-- Center solid block glyph -->
+  <rect class="ink" x="53" y="53" width="22" height="22" rx="5" stroke="none" />
+</svg>

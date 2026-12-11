@@ -33,7 +33,7 @@
 - 📦 **Dual ESM & CJS with Full TypeScript** – Lightweight bundle with complete `.d.ts` types and CDN readiness (`esm.sh`).
 
 <p align="center">
-  <video controls poster="https://raw.githubusercontent.com/shba007/unascii/main/public/thumbnail.png" src="https://raw.githubusercontent.com/shba007/unascii/main/public/demo.mp4" title="UnASCII Demo" loop muted autoplay width="100%"></video>
+  <img src="https://raw.githubusercontent.com/shba007/unascii/main/public/demo.gif" alt="UnASCII Demo" width="100%">
 </p>
 
 ## CLI Usage
