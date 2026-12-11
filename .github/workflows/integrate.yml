@@ -60,6 +60,7 @@ jobs:
           echo -e "CHANGELOG_CONTENT<<EOF\n${CHLOG}\nEOF" >> $GITHUB_ENV
           git reset --hard
           bunx changelogen@latest --bump
+          bun -e "const fs = require('fs'); const v = JSON.parse(fs.readFileSync('package.json','utf8')).version; const p = JSON.parse(fs.readFileSync('packages/core/package.json','utf8')); p.version = v; fs.writeFileSync('packages/core/package.json', JSON.stringify(p, null, 2) + '\n');"
 
       - name: Create or Update Pull Request
         uses: peter-evans/create-pull-request@v7

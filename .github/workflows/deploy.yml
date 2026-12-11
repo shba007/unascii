@@ -51,8 +51,20 @@ jobs:
           NPM_CONFIG_TOKEN: ${{ secrets[matrix.registry.token] }}
           REGISTRY_URL: ${{ matrix.registry.url }}
         run: |
-          bun run build:core
-          bun publish --cwd packages/core --access public --registry "${REGISTRY_URL}"
+          PKG_VERSION="${VERSION#v}"
+          if echo "${PKG_VERSION}" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+'; then
+            bun -e "const fs = require('fs'); const p = JSON.parse(fs.readFileSync('packages/core/package.json','utf8')); p.version = '${PKG_VERSION}'; fs.writeFileSync('packages/core/package.json', JSON.stringify(p, null, 2) + '\n');"
+          else
+            PKG_VERSION=$(bun -e "console.log(JSON.parse(require('fs').readFileSync('packages/core/package.json','utf8')).version)")
+          fi
+          REGISTRY_HOST="${REGISTRY_URL#https://}"
+          echo "//${REGISTRY_HOST}/:_authToken=${NPM_CONFIG_TOKEN}" > ~/.npmrc
+          if npm view "@shba007/unascii@${PKG_VERSION}" version --registry "${REGISTRY_URL}" >/dev/null 2>&1; then
+            echo "@shba007/unascii@${PKG_VERSION} already exists on ${REGISTRY_URL}, skipping."
+          else
+            bun run build:core
+            bun publish --cwd packages/core --access public --registry "${REGISTRY_URL}"
+          fi
 
   build-cli:
     strategy:
