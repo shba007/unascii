@@ -15,7 +15,7 @@ fi
 
 # Lint the staged files with Vite+
 if [ -n "$STAGED_FILES" ]; then
-  bun vp lint $STAGED_FILES --fix || exit 1
+  bun vpr lint $STAGED_FILES --fix || exit 1
   bun vp fmt $STAGED_FILES --write >/dev/null 2>&1 || true
 fi
 

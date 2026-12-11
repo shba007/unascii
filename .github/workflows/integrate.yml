@@ -1,4 +1,4 @@
-name: NPM CI
+name: Integrate
 
 permissions:
   contents: write
@@ -10,7 +10,7 @@ on:
       - develop
 
 jobs:
-  build:
+  integrate:
     if: >
       !(
         contains(github.event.head_commit.message, 'ci(release):') ||
@@ -20,37 +20,35 @@ jobs:
       )
     runs-on: ubuntu-latest
     steps:
-      - name: 📥 Checkout Repo
-        uses: actions/checkout@v7
+      - name: Checkout Repo
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: 🛠️ Setup Bun
+      - name: Setup Bun
         uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
 
-      - name: 📦 Install Dependencies
+      - name: Install Dependencies
         run: bun install --frozen-lockfile
 
-      - name: ⚙️ Build Artifact
-        run: bun run build
+      - name: Lint & Format Code
+        run: |
+          bun run lint || echo "Linting warnings/errors, continuing"
+          bun run format
 
-      # - name: ✅ Test Code
-      #   run: bun run test
+      - name: Typecheck & Build
+        run: |
+          bun run test:types
+          bun run build
 
-      - name: 🧹 Lint Code
-        run: bun run lint || echo "Linting failed, but continuing"
-
-      - name: 🧼 Format Code
-        run: bun run format
-
-      - name: 🤖 AutoFix Code
-        uses: stefanzweifel/git-auto-commit-action@v7
+      - name: AutoFix Code
+        uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: 'chore: apply code fixes [skip ci]'
 
-      - name: 🏷️ Bump Version
+      - name: Bump Version
         id: bump_version
         run: |
           rm -f CHANGELOG.md
@@ -60,8 +58,8 @@ jobs:
           git reset --hard
           bunx changelogen@latest --bump
 
-      - name: 🔀 Create or Update Pull Request
-        uses: peter-evans/create-pull-request@v8
+      - name: Create or Update Pull Request
+        uses: peter-evans/create-pull-request@v7
         with:
           commit-message: 'ci(release): update version'
           title: 'ci(release): update version'

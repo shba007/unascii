@@ -13,7 +13,7 @@
     "dev:core": "bun --cwd packages/core dev",
     "tunnel": "bun --cwd apps/web tunnel",
     "detect": "gitleaks git --verbose",
-    "lint": "vp lint . --fix",
+    "lint": "vpr lint . --fix",
     "format": "vp fmt . --write",
     "test:types": "bun --cwd packages/core test:types && bun --cwd apps/web check",
     "test": "bun lint && bun test:types && bun --cwd packages/core test:run",
