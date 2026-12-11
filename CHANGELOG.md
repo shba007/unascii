@@ -1,5 +1,17 @@
 # unascii
 
+## v1.2.0
+
+[compare changes](https://github.com/shba007/unascii/compare/v1.1.0...v1.2.0)
+
+### 🚀 Enhancements
+
+- Simplify deployment triggers and update publish command for core package ([a73f4f4](https://github.com/shba007/unascii/commit/a73f4f4))
+
+### ❤️ Contributors
+
+- Shirsendu Bairagi ([@shba007](https://github.com/shba007))
+
 ## v1.1.0
 
 [compare changes](https://github.com/shba007/unascii/compare/v1.0.14...v1.1.0)
