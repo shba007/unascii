@@ -1,5 +1,26 @@
 # unascii
 
+## v1.1.0
+
+[compare changes](https://github.com/shba007/unascii/compare/v1.0.14...v1.1.0)
+
+### 🚀 Enhancements
+
+- Implement ASCII art generation from images with WebGPU support ([d81d45a](https://github.com/shba007/unascii/commit/d81d45a))
+- Enhance web app with PWA support and add icons and manifest ([11f02b5](https://github.com/shba007/unascii/commit/11f02b5))
+- Update workflow configurations for deployment and integration processes ([ae2a8e7](https://github.com/shba007/unascii/commit/ae2a8e7))
+- Update demo assets with new GIF, MP4, and thumbnail images ([81aebc9](https://github.com/shba007/unascii/commit/81aebc9))
+- Add core build step to integration workflow and update test types script ([a3dc414](https://github.com/shba007/unascii/commit/a3dc414))
+
+### 🏡 Chore
+
+- Apply code fixes [skip ci] ([8f82964](https://github.com/shba007/unascii/commit/8f82964))
+
+### ❤️ Contributors
+
+- Shirsendu Bairagi ([@shba007](https://github.com/shba007))
+- Shba007 ([@shba007](https://github.com/shba007))
+
 ## v1.0.14
 
 ### 🩹 Fixes
