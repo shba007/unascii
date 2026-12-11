@@ -12,12 +12,6 @@ on:
   release:
     types:
       - published
-  push:
-    branches:
-      - main
-      - master
-    tags:
-      - 'v*'
   workflow_dispatch:
 
 concurrency:
@@ -29,7 +23,6 @@ env:
 
 jobs:
   publish:
-    if: github.event_name == 'release'
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -59,10 +52,9 @@ jobs:
           REGISTRY_URL: ${{ matrix.registry.url }}
         run: |
           bun run build:core
-          bun --cwd packages/core publish --no-git-checks --access public --registry "${REGISTRY_URL}"
+          bun publish --cwd packages/core --access public --registry "${REGISTRY_URL}"
 
   build-cli:
-    if: github.event_name == 'release'
     strategy:
       fail-fast: false
       matrix:
