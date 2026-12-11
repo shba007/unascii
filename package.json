@@ -15,7 +15,7 @@
     "detect": "gitleaks git --verbose",
     "lint": "vpr lint . --fix",
     "format": "vp fmt . --write",
-    "test:types": "bun --cwd packages/core test:types && bun --cwd apps/web check",
+    "test:types": "bun run build:core && bun --cwd packages/core test:types && bun --cwd apps/web check",
     "test": "bun lint && bun test:types && bun --cwd packages/core test:run",
     "play": "bun --cwd packages/core play",
     "build": "bun --cwd packages/core build && bun --cwd apps/web build",

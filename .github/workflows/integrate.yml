@@ -33,6 +33,9 @@ jobs:
       - name: Install Dependencies
         run: bun install --frozen-lockfile
 
+      - name: Build Core
+        run: bun run build:core
+
       - name: Lint & Format Code
         run: |
           bun run lint || echo "Linting warnings/errors, continuing"
