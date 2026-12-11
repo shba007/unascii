@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>unascii</title>
+    <script>
+      ;(() => {
+        try {
+          const saved = localStorage.getItem('unascii-theme')
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark')
+          }
+        } catch {}
+      })()
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    %sveltekit.head%
+  </head>
+  <body class="bg-[#fcfcfb] text-[#171717] dark:bg-[#0c0c0c] dark:text-[#f5f5f4] antialiased selection:bg-[#171717] selection:text-white dark:selection:bg-[#f5f5f4] dark:selection:text-[#111111]">
+    <div style="display: contents">%sveltekit.body%</div>
+  </body>
+</html>

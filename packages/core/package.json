@@ -1,0 +1,81 @@
+{
+  "name": "@shba007/unascii",
+  "version": "1.0.14",
+  "description": "Print any image in ascii anywhere (browser/cli)",
+  "keywords": [
+    "ascii",
+    "ascii-art",
+    "canvas",
+    "cli",
+    "image-to-ascii",
+    "terminal"
+  ],
+  "license": "MIT",
+  "author": "Shirsendu Bairagi <shirsendu2001@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shba007/unascii.git",
+    "directory": "packages/core"
+  },
+  "bin": {
+    "unascii": "./bin/unascii.mjs"
+  },
+  "files": [
+    "dist",
+    "bin"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/browser.mjs",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "import": "./dist/browser.mjs",
+      "require": "./dist/browser.cjs"
+    },
+    "./cli": {
+      "types": "./dist/cli.d.ts",
+      "import": "./dist/cli.mjs",
+      "require": "./dist/cli.cjs"
+    }
+  },
+  "scripts": {
+    "dev": "dotenvx run -- vitest dev",
+    "test:types": "tsc --noEmit --skipLibCheck",
+    "test:run": "dotenvx run -- vitest run --coverage",
+    "test": "bun test:types && bun test:run",
+    "play": "dotenvx run -- jiti examples",
+    "build": "unbuild",
+    "bun:build": "bun run build && bun build bin/unascii.mjs --compile --production --outfile=dist/bin/cli",
+    "prepack": "bun run build",
+    "clean": "rm -rf coverage dist"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "chalk": "6.0.1",
+    "citty": "0.2.2",
+    "consola": "3.4.2",
+    "pathe": "2.0.3",
+    "std-env": "4.3.0",
+    "unstorage": "1.17.6"
+  },
+  "devDependencies": {
+    "@dotenvx/dotenvx": "2.38.2",
+    "@types/node": "26.6.12",
+    "@vitest/coverage-v8": "catalog:",
+    "jiti": "2.7.0",
+    "typescript": "7.0.2",
+    "unbuild": "3.6.1",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
+  },
+  "packageManager": "bun@1.4.5"
+}

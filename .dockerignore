@@ -1,0 +1,10 @@
+node_modules
+.git
+.github
+dist
+build
+.svelte-kit
+coverage
+temp
+artifact
+*.log

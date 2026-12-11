@@ -1,10 +1,13 @@
 # Build files
 dist
-bin
-!bin/unascii.mjs
+build
+.svelte-kit
+.vite
+!packages/core/bin/unascii.mjs
 
 # Stray compiled build artifacts left in src/ (unbuild outputs to dist/)
 src/**/*.js
+packages/*/src/**/*.js
 
 # Node dependencies
 node_modules
@@ -17,9 +20,11 @@ logs
 .DS_Store
 .fleet
 .idea
+.fallow
 
 # Test
 coverage
+.vitest
 
 # Env files
 .env*

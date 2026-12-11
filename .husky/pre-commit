@@ -13,13 +13,11 @@ else
   echo "⚠️ gitleaks not found; skipping secret scan"
 fi
 
-# Lint the staged files
+# Lint the staged files with Vite+
 if [ -n "$STAGED_FILES" ]; then
-  bun oxlint $STAGED_FILES --fix --no-error-on-unmatched-pattern || exit 1
+  bun vp lint $STAGED_FILES --fix || exit 1
+  bun vp fmt $STAGED_FILES --write >/dev/null 2>&1 || true
 fi
-
-# Format the staged files, ignoring unknown files
-bun oxfmt $STAGED_FILES --ignore-path=.oxfmtignore >/dev/null 2>&1 || true
 
 # Update the index to mark any files the hooks modified
 git update-index --again

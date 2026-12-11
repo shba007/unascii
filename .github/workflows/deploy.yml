@@ -52,7 +52,8 @@ jobs:
           NPM_CONFIG_TOKEN: ${{ secrets[matrix.registry.token] }}
           REGISTRY_URL: ${{ matrix.registry.url }}
         run: |
-          bun publish --no-git-checks --access public --registry "${REGISTRY_URL}"
+          bun run build:core
+          bun --cwd packages/core publish --no-git-checks --access public --registry "${REGISTRY_URL}"
 
   build-cli:
     strategy:
