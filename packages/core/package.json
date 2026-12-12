@@ -1,6 +1,6 @@
 {
   "name": "@shba007/unascii",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Print any image in ascii anywhere (browser/cli)",
   "keywords": [
     "ascii",
