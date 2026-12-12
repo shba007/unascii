@@ -1,5 +1,18 @@
 # unascii
 
+## v1.3.0
+
+[compare changes](https://github.com/shba007/unascii/compare/v1.2.0...v1.3.0)
+
+### 🚀 Enhancements
+
+- Update package version handling in deployment and integration workflows ([00cdf93](https://github.com/shba007/unascii/commit/00cdf93))
+- Add mobile controls drawer and touch handling for better user experience ([80e5c1d](https://github.com/shba007/unascii/commit/80e5c1d))
+
+### ❤️ Contributors
+
+- Shirsendu Bairagi ([@shba007](https://github.com/shba007))
+
 ## v1.2.0
 
 [compare changes](https://github.com/shba007/unascii/compare/v1.1.0...v1.2.0)
