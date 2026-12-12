@@ -42,6 +42,19 @@
   let levels = $state(6);
   let copied = $state(false);
   let isDragging = $state(false);
+  let mobileControlsOpen = $state(false);
+  let drawerTouchStartY = 0;
+
+  function handleDrawerTouchStart(e: TouchEvent) {
+    drawerTouchStartY = e.touches[0]?.clientY ?? 0;
+  }
+
+  function handleDrawerTouchEnd(e: TouchEvent) {
+    const endY = e.changedTouches[0]?.clientY ?? 0;
+    if (endY - drawerTouchStartY > 56) {
+      mobileControlsOpen = false;
+    }
+  }
 
   let asciiCanvas: HTMLCanvasElement | undefined = $state();
   let videoEl: HTMLVideoElement | undefined = $state();
@@ -334,7 +347,7 @@
   });
 </script>
 
-<main class="h-screen w-screen bg-[#fcfcfb] dark:bg-[#0c0c0c] overflow-hidden flex flex-col md:flex-row">
+<main class="h-[100dvh] w-screen bg-[#fcfcfb] dark:bg-[#0c0c0c] overflow-hidden relative flex md:flex-row">
   <video bind:this={videoEl} class="hidden" playsinline muted></video>
   <input
     bind:this={fileInput}
@@ -344,12 +357,35 @@
     onchange={handleFileChange}
   />
 
-  <!-- LEFT CONTROLS SIDEBAR -->
+  {#if mobileControlsOpen}
+    <button
+      type="button"
+      aria-label="Close controls drawer"
+      onclick={() => (mobileControlsOpen = false)}
+      class="md:hidden fixed inset-0 z-30 bg-black/35 backdrop-blur-[1px] cursor-default"
+    ></button>
+  {/if}
+
+  <!-- CONTROLS SIDEBAR (Desktop) / BOTTOM SLIDE-UP DRAWER (Mobile) -->
   <aside
-    class="w-full md:w-[272px] max-h-[42vh] md:max-h-none shrink-0 border-b md:border-b-0 md:border-r border-neutral-200 dark:border-neutral-800 bg-[#f8f8f7] dark:bg-[#141414] flex flex-col overflow-y-auto"
+    aria-label="Controls"
+    class="fixed inset-x-0 bottom-0 z-40 w-full max-h-[78dvh] rounded-t-2xl border-t border-neutral-200 dark:border-neutral-800 shadow-2xl transition-transform duration-300 ease-out bg-[#f8f8f7] dark:bg-[#141414] flex flex-col overflow-y-auto shrink-0 md:static md:z-auto md:translate-y-0 md:pointer-events-auto md:w-[272px] md:max-h-none md:rounded-none md:border-t-0 md:border-r md:shadow-none md:transition-none {mobileControlsOpen
+      ? 'translate-y-0 pointer-events-auto'
+      : 'translate-y-full pointer-events-none'}"
   >
+    <!-- Mobile Drawer Grab Handle -->
+    <div
+      role="presentation"
+      class="md:hidden sticky top-0 z-20 flex justify-center pt-2.5 pb-1 bg-[#f8f8f7] dark:bg-[#141414] rounded-t-2xl cursor-grab active:cursor-grabbing"
+      ontouchstart={handleDrawerTouchStart}
+      ontouchend={handleDrawerTouchEnd}
+      onclick={() => (mobileControlsOpen = false)}
+    >
+      <span class="h-1 w-10 rounded-full bg-neutral-300 dark:bg-neutral-700"></span>
+    </div>
+
     <!-- Sidebar Top Header -->
-    <div class="px-4 py-3 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between sticky top-0 z-10 bg-[#f8f8f7] dark:bg-[#141414]">
+    <div class="px-4 py-3 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between sticky top-[18px] md:top-0 z-10 bg-[#f8f8f7] dark:bg-[#141414]">
       <span class="text-[11px] font-semibold tracking-[0.14em] text-neutral-700 dark:text-neutral-200 uppercase">
         Controls
       </span>
@@ -366,6 +402,16 @@
           {backend === 'webgpu' ? 'GPU' : 'CPU'}
         </button>
         <span>{fps} FPS</span>
+        <button
+          type="button"
+          aria-label="Close controls"
+          onclick={() => (mobileControlsOpen = false)}
+          class="md:hidden ml-0.5 inline-flex h-6 w-6 items-center justify-center rounded border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#1a1a1a] text-neutral-600 dark:text-neutral-300 hover:border-neutral-400 dark:hover:border-neutral-600 cursor-pointer"
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
       </div>
     </div>
 
@@ -672,20 +718,20 @@
     </div>
 
     <!-- Bottom Status & Export Bar -->
-    <footer class="px-5 py-3 border-t border-neutral-200/70 dark:border-neutral-800/80 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2 text-[11px] text-neutral-500 dark:text-neutral-400">
-        <kbd class="rounded border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#161616] px-1.5 py-0.5 text-[10px] text-neutral-700 dark:text-neutral-300">
+    <footer class="px-3 md:px-5 py-2.5 md:py-3 border-t border-neutral-200/70 dark:border-neutral-800/80 flex items-center justify-between gap-2 pb-[max(0.625rem,env(safe-area-inset-bottom))]">
+      <div class="flex items-center gap-1.5 md:gap-2 text-[11px] text-neutral-500 dark:text-neutral-400">
+        <kbd class="hidden md:inline rounded border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#161616] px-1.5 py-0.5 text-[10px] text-neutral-700 dark:text-neutral-300">
           space
         </kbd>
-        <span>{frozen ? 'resume' : 'freeze'}</span>
+        <span class="hidden md:inline">{frozen ? 'resume' : 'freeze'}</span>
 
-        <span class="mx-1 text-neutral-300 dark:text-neutral-700">|</span>
+        <span class="hidden md:inline mx-1 text-neutral-300 dark:text-neutral-700">|</span>
 
         <button
           type="button"
           disabled={!hasActiveCanvas}
           onclick={copyAscii}
-          class="rounded border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] px-2 py-0.5 text-[10px] text-neutral-700 dark:text-neutral-300 hover:border-neutral-400 dark:hover:border-neutral-600 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+          class="rounded border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] px-2 py-1 md:py-0.5 text-[10px] text-neutral-700 dark:text-neutral-300 hover:border-neutral-400 dark:hover:border-neutral-600 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
         >
           {copied ? 'copied!' : 'copy'}
         </button>
@@ -693,7 +739,7 @@
           type="button"
           disabled={!hasActiveCanvas}
           onclick={exportTxt}
-          class="rounded border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] px-2 py-0.5 text-[10px] text-neutral-700 dark:text-neutral-300 hover:border-neutral-400 dark:hover:border-neutral-600 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+          class="rounded border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] px-2 py-1 md:py-0.5 text-[10px] text-neutral-700 dark:text-neutral-300 hover:border-neutral-400 dark:hover:border-neutral-600 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
         >
           .txt
         </button>
@@ -701,7 +747,7 @@
           type="button"
           disabled={!hasActiveCanvas}
           onclick={exportPng}
-          class="rounded border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] px-2 py-0.5 text-[10px] text-neutral-700 dark:text-neutral-300 hover:border-neutral-400 dark:hover:border-neutral-600 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+          class="rounded border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] px-2 py-1 md:py-0.5 text-[10px] text-neutral-700 dark:text-neutral-300 hover:border-neutral-400 dark:hover:border-neutral-600 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
         >
           .png
         </button>
@@ -709,20 +755,39 @@
           type="button"
           disabled={!hasActiveCanvas}
           onclick={exportSvg}
-          class="rounded border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] px-2 py-0.5 text-[10px] text-neutral-700 dark:text-neutral-300 hover:border-neutral-400 dark:hover:border-neutral-600 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+          class="rounded border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] px-2 py-1 md:py-0.5 text-[10px] text-neutral-700 dark:text-neutral-300 hover:border-neutral-400 dark:hover:border-neutral-600 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
         >
           .svg
         </button>
       </div>
 
-      <button
-        type="button"
-        disabled={!hasActiveCanvas}
-        onclick={toggleFreeze}
-        class="rounded-full border border-neutral-800 dark:border-neutral-300 bg-white dark:bg-[#161616] px-4 py-1 text-[11px] font-medium text-neutral-900 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-[#222222] transition-colors disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
-      >
-        {frozen ? '▶ resume' : '■ freeze'}
-      </button>
+      <div class="flex items-center gap-1.5">
+        <button
+          type="button"
+          onclick={() => (mobileControlsOpen = true)}
+          aria-expanded={mobileControlsOpen}
+          class="md:hidden inline-flex items-center gap-1.5 rounded-full border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#161616] px-3 py-1 text-[11px] font-medium text-neutral-800 dark:text-neutral-200 hover:border-neutral-500 dark:hover:border-neutral-500 transition-colors cursor-pointer"
+        >
+          <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="6" x2="20" y2="6" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="18" x2="20" y2="18" />
+            <circle cx="9" cy="6" r="2" fill="currentColor" stroke="none" />
+            <circle cx="15" cy="12" r="2" fill="currentColor" stroke="none" />
+            <circle cx="11" cy="18" r="2" fill="currentColor" stroke="none" />
+          </svg>
+          controls
+        </button>
+
+        <button
+          type="button"
+          disabled={!hasActiveCanvas}
+          onclick={toggleFreeze}
+          class="rounded-full border border-neutral-800 dark:border-neutral-300 bg-white dark:bg-[#161616] px-3.5 md:px-4 py-1 text-[11px] font-medium text-neutral-900 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-[#222222] transition-colors disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+        >
+          {frozen ? '▶ resume' : '■ freeze'}
+        </button>
+      </div>
     </footer>
   </section>
 </main>
