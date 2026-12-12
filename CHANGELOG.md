@@ -1,5 +1,17 @@
 # unascii
 
+## v1.3.1
+
+[compare changes](https://github.com/shba007/unascii/compare/v1.3.0...v1.3.1)
+
+### 🏡 Chore
+
+- Include README.md and LICENSE in package files for better distribution ([ee57c98](https://github.com/shba007/unascii/commit/ee57c98))
+
+### ❤️ Contributors
+
+- Shirsendu Bairagi ([@shba007](https://github.com/shba007))
+
 ## v1.3.0
 
 [compare changes](https://github.com/shba007/unascii/compare/v1.2.0...v1.3.0)
