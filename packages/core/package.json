@@ -22,7 +22,9 @@
   },
   "files": [
     "dist",
-    "bin"
+    "bin",
+    "README.md",
+    "LICENSE"
   ],
   "type": "module",
   "sideEffects": false,

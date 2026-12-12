@@ -62,6 +62,7 @@ jobs:
           if npm view "@shba007/unascii@${PKG_VERSION}" version --registry "${REGISTRY_URL}" >/dev/null 2>&1; then
             echo "@shba007/unascii@${PKG_VERSION} already exists on ${REGISTRY_URL}, skipping."
           else
+            cp README.md LICENSE packages/core/
             bun run build:core
             bun publish --cwd packages/core --access public --registry "${REGISTRY_URL}"
           fi
