@@ -1,3 +1,5 @@
+### [▶ Try it live](https://shba007.github.io/unascii/)
+
 <p align="center">
   <picture>
     <source srcset="https://raw.githubusercontent.com/shba007/unascii/main/public/logo-dark.svg" media="(prefers-color-scheme: dark)">
