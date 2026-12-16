@@ -762,6 +762,7 @@
       </div>
 
       <div class="flex items-center gap-1.5">
+<a href="https://github.com/shba007/unascii" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#161616] px-3 py-1 text-[11px] font-medium text-neutral-800 dark:text-neutral-200 hover:border-neutral-500 dark:hover:border-neutral-500 transition-colors cursor-pointer">⭐<span class="hidden sm:inline">Star on GitHub</span></a>
         <button
           type="button"
           onclick={() => (mobileControlsOpen = true)}
