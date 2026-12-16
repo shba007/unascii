@@ -718,8 +718,8 @@
     </div>
 
     <!-- Bottom Status & Export Bar -->
-    <footer class="px-3 md:px-5 py-2.5 md:py-3 border-t border-neutral-200/70 dark:border-neutral-800/80 flex items-center justify-between gap-2 pb-[max(0.625rem,env(safe-area-inset-bottom))]">
-      <div class="flex items-center gap-1.5 md:gap-2 text-[11px] text-neutral-500 dark:text-neutral-400">
+    <footer class="px-3 md:px-5 py-2 md:py-3 border-t border-neutral-200/70 dark:border-neutral-800/80 flex flex-wrap items-center justify-between gap-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+      <div class="flex flex-wrap items-center gap-1.5 md:gap-2 text-[11px] text-neutral-500 dark:text-neutral-400">
         <kbd class="hidden md:inline rounded border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#161616] px-1.5 py-0.5 text-[10px] text-neutral-700 dark:text-neutral-300">
           space
         </kbd>
@@ -761,8 +761,17 @@
         </button>
       </div>
 
-      <div class="flex items-center gap-1.5">
-<a href="https://github.com/shba007/unascii" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#161616] px-3 py-1 text-[11px] font-medium text-neutral-800 dark:text-neutral-200 hover:border-neutral-500 dark:hover:border-neutral-500 transition-colors cursor-pointer">⭐<span class="hidden sm:inline">Star on GitHub</span></a>
+      <div class="flex items-center gap-1.5 ml-auto shrink-0">
+        <a
+          href="https://github.com/shba007/unascii"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Star on GitHub"
+          class="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#161616] px-2.5 md:px-3 py-1 text-[11px] font-medium text-neutral-800 dark:text-neutral-200 hover:border-neutral-500 dark:hover:border-neutral-500 transition-colors cursor-pointer"
+        >
+          <span>⭐</span>
+          <span class="hidden sm:inline">Star on GitHub</span>
+        </a>
         <button
           type="button"
           onclick={() => (mobileControlsOpen = true)}

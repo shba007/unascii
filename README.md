@@ -1,5 +1,3 @@
-### [▶ Try it live](https://shba007.github.io/unascii/)
-
 <p align="center">
   <picture>
     <source srcset="https://raw.githubusercontent.com/shba007/unascii/main/public/logo-dark.svg" media="(prefers-color-scheme: dark)">
@@ -12,6 +10,10 @@
 
 <p align="center">
   <em>Print any image in ASCII anywhere (CLI, Node.js, and Browser)</em>
+</p>
+
+<p align="center">
+  <a href="https://shba007.github.io/unascii/"><strong>▶ Try it live</strong></a>
 </p>
 
 <p align="center">
