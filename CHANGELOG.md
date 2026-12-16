@@ -1,5 +1,17 @@
 # unascii
 
+## v1.4.1
+
+[compare changes](https://github.com/shba007/unascii/compare/v1.4.0...v1.4.1)
+
+### 🩹 Fixes
+
+- Center live link in README and wrap mobile footer bar ([0afd2b8](https://github.com/shba007/unascii/commit/0afd2b8))
+
+### ❤️ Contributors
+
+- Shirsendu Bairagi ([@shba007](https://github.com/shba007))
+
 ## v1.4.0
 
 [compare changes](https://github.com/shba007/unascii/compare/v1.3.0...v1.4.0)
