@@ -1,5 +1,25 @@
 # unascii
 
+## v1.4.0
+
+[compare changes](https://github.com/shba007/unascii/compare/v1.3.0...v1.4.0)
+
+### 🚀 Enhancements
+
+- **web:** Add Star on GitHub button to demo footer ([a4edffa](https://github.com/shba007/unascii/commit/a4edffa))
+
+### 📖 Documentation
+
+- Add live demo link to README ([6329697](https://github.com/shba007/unascii/commit/6329697))
+
+### 🏡 Chore
+
+- Include README.md and LICENSE in package files for better distribution ([ee57c98](https://github.com/shba007/unascii/commit/ee57c98))
+
+### ❤️ Contributors
+
+- Shirsendu Bairagi ([@shba007](https://github.com/shba007))
+
 ## v1.3.0
 
 [compare changes](https://github.com/shba007/unascii/compare/v1.2.0...v1.3.0)
