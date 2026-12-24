@@ -75,9 +75,6 @@ jobs:
           - platform: macos-latest
             name: macos-arm64
             ext: ''
-          - platform: macos-latest
-            name: macos-x64
-            ext: ''
           - platform: ubuntu-latest
             name: linux-x64
             ext: ''
