@@ -1,5 +1,17 @@
 # unascii
 
+## v1.4.4
+
+[compare changes](https://github.com/shba007/unascii/compare/v1.4.3...v1.4.4)
+
+### 🩹 Fixes
+
+- Removed macos-x64 ([4f45523](https://github.com/shba007/unascii/commit/4f45523))
+
+### ❤️ Contributors
+
+- Shirsendu Bairagi ([@shba007](https://github.com/shba007))
+
 ## v1.4.3
 
 [compare changes](https://github.com/shba007/unascii/compare/v1.4.2...v1.4.3)
