@@ -1,5 +1,17 @@
 # unascii
 
+## v1.4.3
+
+[compare changes](https://github.com/shba007/unascii/compare/v1.4.2...v1.4.3)
+
+### 🩹 Fixes
+
+- **docker:** Run web build with Node.js for TS 7 POSIX compatibility ([e75cea0](https://github.com/shba007/unascii/commit/e75cea0))
+
+### ❤️ Contributors
+
+- Shirsendu Bairagi ([@shba007](https://github.com/shba007))
+
 ## v1.4.2
 
 [compare changes](https://github.com/shba007/unascii/compare/v1.4.1...v1.4.2)
