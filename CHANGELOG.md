@@ -1,5 +1,9 @@
 # unascii
 
+## v1.4.2
+
+[compare changes](https://github.com/shba007/unascii/compare/v1.4.1...v1.4.2)
+
 ## v1.4.1
 
 [compare changes](https://github.com/shba007/unascii/compare/v1.4.0...v1.4.1)
