@@ -11,7 +11,7 @@
     type ColorMode,
     type StudioPaletteId,
   } from '@shba007/unascii/browser';
-  import { AsciiCanvasRenderer } from '$lib/renderer';
+  import { AsciiCanvasRenderer } from '#lib/renderer';
 
   // Studio Controls (Svelte 5 Runes — defaults sourced from @shba007/unascii)
   let columns = $state(DEFAULT_ASCII_OPTIONS.columns);

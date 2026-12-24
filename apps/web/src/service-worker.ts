@@ -3,11 +3,13 @@
 /// <reference lib="esnext" />
 /// <reference lib="webworker" />
 
-import { build, files, prerendered, version } from '$service-worker'
+import { version } from '$app/env'
+import { assets, immutable, prerendered } from '$app/manifest'
+import { resolve } from '$app/paths'
 
 const sw = globalThis as unknown as ServiceWorkerGlobalScope
 const CACHE = `unascii-cache-${version}`
-const ASSETS = [...build, ...files, ...prerendered]
+const ASSETS: string[] = [...immutable, ...assets, ...prerendered].map((item) => resolve(item.path as '/'))
 
 sw.addEventListener('install', (event) => {
   event.waitUntil(
