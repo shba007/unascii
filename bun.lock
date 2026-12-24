@@ -37,7 +37,7 @@
     },
     "packages/core": {
       "name": "@shba007/unascii",
-      "version": "1.4.3",
+      "version": "1.4.4",
       "bin": {
         "unascii": "./bin/unascii.mjs",
       },
